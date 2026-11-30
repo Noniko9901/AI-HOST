@@ -38,9 +38,9 @@ AI-HOST/
 
 ## GitHub Raw URL
 
-Replace YOUR_USERNAME with your GitHub username:
+Replace Noniko9901 with your GitHub username:
 
-`https://raw.githubusercontent.com/YOUR_USERNAME/AI-HOST/main`
+`https://raw.githubusercontent.com/Noniko9901/AI-HOST/main`
 
 ## Ports
 
