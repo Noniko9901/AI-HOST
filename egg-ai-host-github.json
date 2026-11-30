@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-11-30T00:00:00+00:00",
+  "name": "AI HOST - Ollama + Open WebUI",
+  "author": "AI HOST",
+  "description": "Ollama + Open WebUI from GitHub Raw",
+  "features": [],
+  "docker_images": {
+    "Python 3.12": "python:3.12-slim"
+  },
+  "file_denylist": [],
+  "startup": "bash /home/container/start.sh",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\":[\"Uvicorn running on\",\"Application startup complete\"]}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\nset -e\n: \"${GITHUB_RAW_BASE:?GITHUB_RAW_BASE is required}\"\nmkdir -p /mnt/server\napt-get update\napt-get install -y --no-install-recommends ca-certificates curl\nrm -rf /var/lib/apt/lists/*\necho \"[AI HOST] Downloading installer...\"\ncurl -fL --retry 3 \"${GITHUB_RAW_BASE%/}/install.sh\" -o /tmp/ai-host-install.sh\nchmod +x /tmp/ai-host-install.sh\nGITHUB_RAW_BASE=\"${GITHUB_RAW_BASE%/}\" bash /tmp/ai-host-install.sh\n",
+      "container": "ghcr.io/pterodactyl/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "GitHub Raw URL",
+      "description": "Public GitHub Raw repository URL",
+      "env_variable": "GITHUB_RAW_BASE",
+      "default_value": "https://raw.githubusercontent.com/Noniko9901/AI-HOST/main",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string|max:255",
+      "field_type": "text"
+    },
+    {
+      "name": "Ollama model",
+      "description": "AI model",
+      "env_variable": "OLLAMA_MODEL",
+      "default_value": "qwen2.5:3b",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:100",
+      "field_type": "text"
+    },
+    {
+      "name": "WebUI Secret",
+      "description": "Change to a random secret",
+      "env_variable": "WEBUI_SECRET_KEY",
+      "default_value": "CHANGE-ME-TO-A-LONG-RANDOM-SECRET-32CHARS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|min:32|max:128",
+      "field_type": "text"
+    }
+  ]
+}
